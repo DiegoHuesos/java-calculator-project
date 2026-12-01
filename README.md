@@ -2,7 +2,7 @@
 
 Originally built as a college project in 2019.
 
-A desktop calculator that checks arithmetic syntax, converts infix expressions to postfix notation, and evaluates them using a stack. The calculation logic is shared by Swing and JavaFX interfaces.
+A Java desktop calculator for evaluating arithmetic expressions with decimals and parentheses. Its Swing and JavaFX interfaces share an engine that validates input, converts infix notation to postfix, and evaluates the result. A custom array-backed stack handles operator precedence during conversion and tracks operands and intermediate results during evaluation.
 
 ## Architecture
 
