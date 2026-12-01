@@ -1,8 +1,6 @@
 # Java Expression Calculator
 
-Originally built as a college project in 2019.
-
-A Java desktop calculator for evaluating arithmetic expressions with decimals and parentheses. Its Swing and JavaFX interfaces share an engine that validates input, converts infix notation to postfix, and evaluates the result. A custom array-backed stack handles operator precedence during conversion and tracks operands and intermediate results during evaluation.
+A Java desktop calculator for evaluating arithmetic expressions with decimals and parentheses, originally built as a college project in 2019. Its Swing and JavaFX interfaces share an engine that validates input, converts infix notation to postfix, and evaluates the result. A custom array-backed stack handles operator precedence during conversion and tracks operands and intermediate results during evaluation.
 
 ## Architecture
 
