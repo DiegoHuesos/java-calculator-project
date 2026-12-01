@@ -1,5 +1,7 @@
 # Java Expression Calculator
 
+Originally built as a college project in 2019.
+
 A desktop calculator that checks arithmetic syntax, converts infix expressions to postfix notation, and evaluates them using a stack. The calculation logic is shared by Swing and JavaFX interfaces.
 
 `src/calculadora/` contains the parser and evaluator. `src/pila/` contains the stack implementation.
