@@ -4,7 +4,24 @@ Originally built as a college project in 2019.
 
 A desktop calculator that checks arithmetic syntax, converts infix expressions to postfix notation, and evaluates them using a stack. The calculation logic is shared by Swing and JavaFX interfaces.
 
-`src/calculadora/` contains the parser and evaluator. `src/pila/` contains the stack implementation.
+## Architecture
+
+Both interfaces build an expression from button presses and call the same Java calculation code.
+
+| Component | Responsibility |
+| --- | --- |
+| [Swing/AWT interface](src/GUI_SWING_AWT) | Provides the desktop keypad and display in a Swing frame. |
+| [JavaFX interface](src/GUI_XFML) | Defines the layout in FXML and handles input in a JavaFX controller. |
+| [Calculation engine](src/calculadora) | Validates input, converts infix expressions to postfix, and evaluates the result. |
+| [Stack](src/pila/Pila.java) | Implements a generic last-in, first-out stack backed by a resizable array. |
+
+The project uses JDK 8, NetBeans/Ant project files, and JUnit 4.
+
+## How the calculator evaluates an expression
+
+1. **Validate.** `AnalizaErrores` checks the input for syntax issues such as unbalanced parentheses and malformed decimal numbers.
+2. **Convert to postfix.** `ConvierteAPostFija` tokenizes the input and uses an operator stack to defer operators according to precedence and parentheses. For example, `2 + 3 × 4` becomes `2 3 4 × +`.
+3. **Evaluate.** `ResuelveExpresion` pushes numbers onto an operand stack. Each operator pops the right operand and then the left, computes the result, and pushes it back. In the example, multiplication pushes `12` and addition pushes `14`.
 
 ## Run on Windows
 
