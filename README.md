@@ -20,8 +20,8 @@ The project uses JDK 8, NetBeans/Ant project files, and JUnit 4.
 ## How the calculator evaluates an expression
 
 1. **Validate.** `AnalizaErrores` checks the input for syntax issues such as unbalanced parentheses and malformed decimal numbers.
-2. **Convert to postfix.** `ConvierteAPostFija` tokenizes the input and uses an operator stack to defer operators according to precedence and parentheses. For example, `2 + 3 × 4` becomes `2 3 4 × +`.
-3. **Evaluate.** `ResuelveExpresion` pushes numbers onto an operand stack. Each operator pops the right operand and then the left, computes the result, and pushes it back. In the example, multiplication pushes `12` and addition pushes `14`.
+2. **Convert to postfix.** `ConvierteAPostFija` tokenizes the input, iterates over the tokens, and uses an operator stack to defer operators according to precedence and parentheses. For example, `2 + 3 × 4` becomes `2 3 4 × +`.
+3. **Evaluate.** `ResuelveExpresion` iterates over the postfix tokens and pushes numbers onto an operand stack. Each operator pops the right operand and then the left, computes the result, and pushes it back. In the example, multiplication pushes `12` and addition pushes `14`.
 
 ## Run on Windows
 
