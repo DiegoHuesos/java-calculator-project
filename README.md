@@ -24,24 +24,48 @@ Both interfaces build an expression from button presses and call the same Java c
 
 The project uses JDK 8, NetBeans/Ant project files, and JUnit 4.
 
+### Swing and JavaFX
+
+- **Swing** builds the window and its widgets in Java. `VistaJFrameCalculadora` extends `JFrame`, uses AWT's `GridBagLayout` to arrange the keypad, and handles button clicks with action listeners. The NetBeans `.form` file also lets you edit the layout in the GUI designer.
+- **JavaFX** loads a declarative FXML layout into a scene hosted by a `Stage`. `FXMLLoader` creates the controls and connects their events to a Java controller. This separates the layout from the code that handles input.
+
 ## How the calculator evaluates an expression
 
 1. **Validate.** `AnalizaErrores` checks the input for syntax issues such as unbalanced parentheses and malformed decimal numbers.
 2. **Convert to postfix.** `ConvierteAPostFija` tokenizes the input, iterates over the tokens, and uses an operator stack to defer operators according to precedence and parentheses. For example, `2 + 3 × 4` becomes `2 3 4 × +`.
 3. **Evaluate.** `ResuelveExpresion` iterates over the postfix tokens and pushes numbers onto an operand stack. Each operator pops the right operand and then the left, computes the result, and pushes it back. In the example, multiplication pushes `12` and addition pushes `14`.
 
-## Run on Windows
+## Build and run on Windows
 
-Use JDK 8. Use a distribution that includes JavaFX 8 to compile all sources, as in the verified build below. From the repository root in PowerShell:
+Use **PowerShell** from the repository root. Install a **JDK 8 distribution that includes JavaFX 8** to compile both interfaces. The commands below assume `java` and `javac` on your PATH come from that JDK. Check them with `java -version` and `javac -version`.
+
+### 1. Compile both versions
 
 ~~~powershell
-New-Item -ItemType Directory -Force build/classes | Out-Null
-$sources = (Get-ChildItem src -Recurse -Filter '*.java').FullName
-javac -encoding UTF-8 -d build/classes $sources
-java -cp "build/classes;src" GUI_SWING_AWT.VistaJFrameCalculadora
+New-Item -ItemType Directory -Force 'build/classes' | Out-Null
+$sources = (Get-ChildItem 'src' -Recurse -Filter '*.java').FullName
+javac -encoding UTF-8 -d 'build/classes' $sources
 ~~~
 
-For the JavaFX interface, run `java -cp "build/classes;src" GUI_XFML.Main`. The source directory on the runtime classpath makes UI assets available. You can also open the existing project in NetBeans and run the Swing entry point.
+Wait for compilation to succeed before launching either interface. Both versions use the same compiled output.
+
+### 2. Launch Swing
+
+~~~powershell
+java -cp 'build/classes;src' GUI_SWING_AWT.VistaJFrameCalculadora
+~~~
+
+### 3. Launch JavaFX
+
+Close the Swing window or run this from a second PowerShell window in the repository root.
+
+~~~powershell
+java -cp 'build/classes;src' GUI_XFML.Main
+~~~
+
+Keep `src` on the classpath so JavaFX can find its FXML and other UI resources. JavaFX 8 may print a version warning because the FXML declares JavaFX 10.0.1.
+
+If PowerShell cannot find Java or picks a different version, replace `javac` and `java` above with calls to the executables in your JDK's `bin` directory. For example, with `$jdk` set to that directory, use `& "$jdk\javac.exe"` and `& "$jdk\java.exe"`. You can also open the included Ant project in NetBeans and select the corresponding main class.
 
 ## Tests
 
