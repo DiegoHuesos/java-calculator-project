@@ -54,4 +54,9 @@ public class ResuelveExpresionTest {
         
     }
     
+    @Test
+    public void evaluatesMixedPrecedenceAndLeftAssociativeSubtraction() {
+        assertEquals(10.0, ResuelveExpresion.ejecutaOperaciones(
+                ConvierteAPostFija.convierteAPostFija("20\u20132x3\u20134")), 0.0);
+    }
 }

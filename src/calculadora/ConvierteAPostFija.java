@@ -71,106 +71,47 @@ public class ConvierteAPostFija {
     * @param entrada lista con los elementos del String reicbido de la calculadora
     * @return lista en notacion postfija
     */
-    public static ArrayList<Object> creaPostFija(ArrayList<Object> entrada){
+    public static ArrayList<Object> creaPostFija(ArrayList<Object> entrada) {
         ArrayList<Object> posFijo = new ArrayList<>();
-        //Pila para guardar operadores
-        Pila <Object> pila = new Pila <> ();
-        
-        //ITERAR STRING
-        for(int i=0; i<entrada.size(); i++){
-            //OBTENER CARACTER
-            Object c= entrada.get(i);
-            
-            //NÚMERO (OPERANDO)
-            
-            if(c instanceof Character)
-                switch((Character)c){
-                    
-                    //PARÉNTESIS DE APERTURA
-                    case '(':
-                        pila.push('(');
-                        break;
-                    
-                   
-                    //SUMA
-                    case '+':
-                        if(pila.isEmpty() || (Character)pila.peek()== '(' || (Character)pila.peek() == '[' || (Character)pila.peek() == '[')
-                            pila.push(c);
-                        else{
-                                posFijo.add(pila.pop());
-                                pila.push(c);
-                        }    
-                        break;
-                    
-                    //RESTA
-                    case '–':
-                        if(pila.isEmpty() || (Character)pila.peek() == '(' || (Character)pila.peek() == '[' || (Character)pila.peek() == '[')
-                            pila.push(c);
-                        else{
-                                posFijo.add(pila.pop());
-                                pila.push(c);
-                        }    
-                        break;
-                    
-                    //MULTIPLICACIÓN
-                    case 'x':
-                        if(pila.isEmpty() || (Character)pila.peek() == '(' || (Character)pila.peek() == '[' || (Character)pila.peek() == '{'){
-                            pila.push(c);
-                            break;
-                        }
-                        
-                        
-                        if((Character)pila.peek() == '+' || (Character)pila.peek() == '–' ){
-                            pila.push(c);
-                            break;
-                        } 
-                        
-                        
-                        if((Character)pila.peek() == 'x' || (Character)pila.peek() == '÷' || (Character)pila.peek() == '√' || (Character)pila.peek() == '^' ){
-                            posFijo.add(pila.pop());
-                            pila.push(c);
-                        }
-                        else
-                            posFijo.add(pila.pop());
-                        break;
-                    
-                    //DIVISIÓN
-                    case '÷':
-                        if(pila.isEmpty() || (Character)pila.peek() == '(' || (Character)pila.peek() == '[' || (Character)pila.peek() == '['){
-                            pila.push(c);
-                            break;
-                        }
-                        
-                        
-                        if((Character)pila.peek() == '+' || (Character)pila.peek() == '–' ){
-                            pila.push(c);
-                            break;
-                        } 
-                      
-                        if((Character)pila.peek() == 'x' || (Character)pila.peek() == '÷' || (Character)pila.peek() == '√' || (Character)pila.peek() == '^'){
-                            posFijo.add(pila.pop());
-                            pila.push(c);
-                            break;
-                        }
-                        else
-                            posFijo.add(pila.pop());
-                        break;
-                    
-                   
-                    //PARÉNTESIS DE CIERRE
-                    case ')':
-                        while((Character)pila.peek() != '(')
-                            posFijo.add(pila.pop());
-                        pila.pop();
-                        break;
-                    
-                }
-            else //SI ES NÚMERO
-                posFijo.add(entrada.get(i));
+        Pila<Character> operadores = new Pila<>();
+
+        for (Object token : entrada) {
+            if (!(token instanceof Character)) {
+                posFijo.add(token);
+                continue;
+            }
+
+            char operador = (Character) token;
+            switch (operador) {
+                case '(':
+                    operadores.push(operador);
+                    break;
+                case ')':
+                    while (operadores.peek() != '(') {
+                        posFijo.add(operadores.pop());
+                    }
+                    operadores.pop();
+                    break;
+                case '+':
+                case '–':
+                case 'x':
+                case '÷':
+                    while (!operadores.isEmpty() && operadores.peek() != '('
+                            && precedencia(operadores.peek()) >= precedencia(operador)) {
+                        posFijo.add(operadores.pop());
+                    }
+                    operadores.push(operador);
+                    break;
+            }
         }
-        while(!pila.isEmpty()){
-            posFijo.add(pila.pop());    
+
+        while (!operadores.isEmpty()) {
+            posFijo.add(operadores.pop());
         }
         return posFijo;
+    }
+
+    private static int precedencia(char operador) {
+        return operador == 'x' || operador == '÷' ? 2 : 1;
     }
 }

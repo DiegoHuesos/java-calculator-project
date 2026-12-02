@@ -56,7 +56,7 @@ The `src` classpath entry lets JavaFX load its FXML and other resources. JavaFX 
 
 ## Tests
 
-The [JUnit 4 tests](test/calculadora) cover syntax validation, infix-to-postfix conversion, and postfix evaluation. The existing suite of 11 tests was verified on JDK 8 with JUnit 4.13.2 and Hamcrest Core 1.3.
+The [JUnit 4 tests](test/calculadora) cover syntax validation, infix-to-postfix conversion, and postfix evaluation. The suite of 12 tests was verified on JDK 8 with JUnit 4.13.2 and Hamcrest Core 1.3.
 
 ## License
 
