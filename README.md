@@ -2,6 +2,15 @@
 
 A Java desktop calculator for evaluating arithmetic expressions with decimals and parentheses, originally built as a college project in 2019. Its Swing and JavaFX interfaces share an engine that validates input, converts infix notation to postfix, and evaluates the result. A custom array-backed stack handles operator precedence during conversion and tracks operands and intermediate results during evaluation.
 
+## Screenshots
+
+Both interfaces show the result of `(15 ÷ 3) × 2` and report an error when a closing parenthesis is missing.
+
+| Swing | JavaFX |
+| --- | --- |
+| <img src="docs/screenshots/swing-result.png" alt="Swing calculator showing a result of 10.0" width="230"> | <img src="docs/screenshots/javafx-result.png" alt="JavaFX calculator showing a result of 10.0" width="230"> |
+| <img src="docs/screenshots/swing-error.png" alt="Swing calculator reporting unmatched parentheses" width="230"> | <img src="docs/screenshots/javafx-error.png" alt="JavaFX calculator reporting unmatched parentheses" width="230"> |
+
 ## Architecture
 
 Both interfaces build an expression from button presses and call the same Java calculation code.
