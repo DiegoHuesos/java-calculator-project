@@ -2,14 +2,10 @@
 
 A Java desktop calculator for evaluating arithmetic expressions with decimals and parentheses, originally built as a college project in 2019. Its Swing and JavaFX interfaces share an engine that validates input, converts infix notation to postfix, and evaluates the result. A custom array-backed stack handles operator precedence during conversion and tracks operands and intermediate results during evaluation.
 
-## Screenshots
-
-Both interfaces show the result of `(15 ÷ 3) × 2` and report an error when a closing parenthesis is missing.
-
-| Swing | JavaFX |
-| --- | --- |
-| <img src="docs/screenshots/swing-result-cropped.png" alt="Swing calculator showing a result of 10.0" width="230"> | <img src="docs/screenshots/javafx-result-cropped.png" alt="JavaFX calculator showing a result of 10.0" width="230"> |
-| <img src="docs/screenshots/swing-error-cropped.png" alt="Swing calculator reporting unmatched parentheses" width="230"> | <img src="docs/screenshots/javafx-parentheses-error.png" alt="JavaFX calculator reporting unmatched parentheses" width="230"> |
+| Operation | Swing | JavaFX |
+| --- | --- | --- |
+| Successful operation | <img src="docs/screenshots/swing-result-cropped.png" alt="Swing calculator showing a result of 10.0" width="230"> | <img src="docs/screenshots/javafx-result-cropped.png" alt="JavaFX calculator showing a result of 10.0" width="230"> |
+| Wrong operation | <img src="docs/screenshots/swing-error-cropped.png" alt="Swing calculator reporting unmatched parentheses" width="230"> | <img src="docs/screenshots/javafx-parentheses-error.png" alt="JavaFX calculator reporting unmatched parentheses" width="230"> |
 
 ## Architecture
 
