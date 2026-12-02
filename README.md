@@ -9,13 +9,15 @@ A Java desktop calculator for arithmetic expressions with decimals and parenthes
 
 ## Build and run on Windows
 
-Open PowerShell in the repository root. Use a **JDK 8 distribution that includes JavaFX 8**. Set the path to its `bin` directory once per PowerShell window. Adjust this example to match your installation.
+Open PowerShell in the repository root. Use a **JDK 8 distribution that includes JavaFX 8**. Set the path to its `bin` directory once per PowerShell window. The example below uses JDK 8 Update 162. If you have a different JDK 8 update that includes JavaFX 8, replace the quoted path with the path to its `bin` folder (the folder containing `java.exe` and `javac.exe`).
 
 ~~~powershell
 $jdk = 'C:\Program Files\Java\jdk1.8.0_162\bin'
 & "$jdk\javac.exe" -version
 & "$jdk\java.exe" -version
 ~~~
+
+Both version checks should report a version starting with `1.8.0`. If either reports Java 11, 17, 21, or another major version, point `$jdk` to a separate JDK 8 installation that includes JavaFX 8. You can keep your other Java installations. The version checks confirm the Java version, so also confirm that your JDK distribution bundles JavaFX 8.
 
 ### Compile both interfaces
 
