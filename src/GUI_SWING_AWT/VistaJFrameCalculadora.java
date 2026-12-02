@@ -131,7 +131,7 @@ public class VistaJFrameCalculadora extends javax.swing.JFrame {
         gridBagConstraints.gridy = 3;
         panel1.add(b7, gridBagConstraints);
 
-        b8.setText("6");
+        b8.setText("8");
         b8.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 b8ActionPerformed(evt);
