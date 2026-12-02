@@ -1,4 +1,4 @@
-# Java Expression Calculator
+# Java Calculator
 
 A Java desktop calculator for arithmetic expressions with decimals and parentheses. Built as a college project in 2019, it offers Swing and JavaFX interfaces.
 
